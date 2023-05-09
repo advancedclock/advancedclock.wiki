@@ -1,45 +1,46 @@
-## Eisen en wensen
-De opdrachtgever heeft uitsluitend ervaring met Atmel microcontrollers.
-Om nieuwe mogelijkheden te verkennen moet het prototype gerealiseerd worden met een ARM Cortex-M microcontroller welke geprogrammeerd wordt in de taal C.
+## Requirements
+The client has exclusively worked with Atmel microcontrollers.
+To explore new possibilities, the prototype must be realized with an ARM Cortex-M microcontroller programmed in the C language.
 
-De klok geeft de datum en tijd op twee manieren weer:
-1. De datum en tijd worden weergegeven op een display. Het formaat hiervan is HH:MM:SS en DD/MM/YYYY.
-2. De datum en/of de tijd worden op een niet voor de hand liggende manier gepresenteerd. Het moet als het ware een ‘doordenker’ zijn. Je dient hierbij gebruik te maken van tenminste twee actuatoren, maar meer mag ook.
+The clock displays the date and time in two ways:
 
-3. De datum en tijd worden bijgehouden middels een Unix timestamp1.
-De Unix timestamp is een 32-bit unsigned integer die het aantal seconden telt sinds het verstrijken van de Unix epoch tijd (00:00:00 UTC op 1 januari 1970).
-De timestamp wordt in een interrupt handler iedere seconde met één
-opgehoogd.
-Om de Unix tijd te converteren naar een leesbaar formaat en vice versa, stelt de opdrachtgever de library functies in Appendix A ter beschikking.
+    The date and time are displayed on a display in the format of HH:MM:SS and DD/MM/YYYY.
 
-4. De datum en tijd wordt gesynchroniseerd via een UART (9600,8,n,1).
-Er zijn veel verschillende manieren om dat te bewerkstelligen.
-Bijvoorbeeld via een GPS sensor welke NMEA strings verstuurt of een PC applicatie (zoals een terminal programma) welke de Unix time in een ASCII string verstuurt.
-Er is geen voorgeschreven formaat waarin de synchronisatie van de datum en tijd dient te worden verwerkt door de klok.
-Je dient zelf een voorstel te doen.
+    The date and/or time are presented in a non-obvious way. It should be a bit of a brain teaser. You must use at least two actuators, but more can also be used.
 
-5. Via een UART (9600,8,n,1) wordt er debug informatie getoond in een PC applicatie zoals een terminal programma.
-Bij iedere significante systeemverandering is er een bericht te zien die iets zegt over de toestand van het systeem.
+    The date and time are kept using a Unix timestamp1.
+    The Unix timestamp is a 32-bit unsigned integer that counts the number of seconds since the Unix epoch time (00:00:00 UTC on January 1, 1970).
+    The timestamp is incremented by one every second in an interrupt handler.
+    To convert Unix time to a readable format and vice versa, the client provides the library functions in Appendix A.
 
-6. Een LED knippert iedere seconde.
-Hoe de LED precies moet knipperen (hoe lang aan, uit, gedimd, etc.) is niet aangegeven door de opdrachtgever.
+    The date and time are synchronized via a UART (9600,8,n,1).
+    There are many different ways to achieve this, such as using a GPS sensor that sends NMEA strings or a PC application (such as a terminal program) that sends the Unix time in an ASCII string.
+    There is no prescribed format in which the synchronization of the date and time should be processed by the clock.
+    You must propose your own solution.
 
-7. Er is een visuele indicator (een LED, op het display, of iets dergelijks) dat aangeeft dat de tijd (nog) niet gesynchroniseerd is.
-Deze visuele indicator is uit op het moment dat er een geldig synchronisatiesignaal is ontvangen.
+    Debug information is displayed in a PC application such as a terminal program via a UART (9600,8,n,1).
+    There is a message displayed at every significant system change that indicates something about the system state.
 
-8. De klok geeft op het LCD de namen van de makers weer.
-Welke naam er getoond wordt is afhankelijk van de waarde van een afstandssensor.
-Bij verschillende afstanden wordt een andere naam getoond.
-Nadat er geen object meer gedetecteerd wordt blijft de laatste naam voor vijf seconden in beeld en daarna wordt de datum en tijd weer weergegeven.
+    An LED blinks every second.
+    The exact blinking pattern of the LED (how long it is on, off, dimmed, etc.) is not specified by the client.
 
-9. De klok meet de temperatuur.
-Deze temperatuur wordt continu vergeleken met een referentietemperatuur. Deze referentietemperatuur is instelbaar tussen -10 en +90 °C met een precisie van 1 °C.
-De manier waarop de referentietemperatuur ingesteld wordt is niet aangegeven door de opdrachtgever.
-Te denken valt aan een potmeter, via dezelfde UART verbinding waarmee ook de tijd gesynchroniseerd wordt, of iets dergelijks.
-Zolang de gemeten temperatuur boven de referentietemperatuur is, wordt er een waarschuwing op het LCD getoond.
+    There is a visual indicator (an LED, on the display, or something similar) that indicates that the time is not (yet) synchronized.
+    This visual indicator is turned off once a valid synchronization signal is received.
 
-10. De opdrachtgever wil graag een modulair systeem, waarbij code van het ene project eenvoudig over te dragen is naar een ander project.
-Maak daarom zoveel mogelijk gebruik van een cyclic executive with interrupts scheduler.
+    The clock displays the names of the creators on the LCD.
+    The name displayed depends on the value of a distance sensor.
+    Different names are displayed at different distances.
+    After no object is detected, the last name remains on the screen for five seconds, after which the date and time are displayed again.
+
+    The clock measures temperature.
+    This temperature is continuously compared to a reference temperature. This reference temperature can be set between -10 and +90 °C with a precision of 1 °C.
+    The way in which the reference temperature is set is not specified by the client.
+    For example, it could be set using a potentiometer, via the same UART connection used to synchronize the time, or something similar.
+    As long as the measured temperature is above the reference temperature, a warning is displayed on the LCD.
+
+    The client would like a modular system in which code from one project can easily be transferred to another project.
+    Therefore, make as much use as possible of a cyclic executive with interrupts scheduler.
+
 
 ## Functioneel ontwerp
 |     ID    |     Prioriteit    |     Functionele Eis    |
